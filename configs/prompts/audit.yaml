@@ -54,6 +54,6 @@ template: |
   EVIDENCE_OF_OUTCOME_DEPENDENT_SELECTION: <None identified, Weak, Moderate or Strong>
   ASSESSMENT: <brief explanation distinguishing potential flexibility from evidence of actual outcome-dependent selection>
   FAMILY: <one or more of the following, separated by commas>: parity, alignment, correlation, hemispherical, variance, direction, power, other>
-  STAT_FORM: <one of the following: ratio, difference, contrast, coefficient, index, angle, other>
+  STAT_FORM: <one of the following: ratio, difference, contrast, coefficient, index, angle, skewness, kurtosis, other>
   COMPONENT: <one of the following: dipole, quadrupole, octupole, ecliptic, galactic, hemisphere, quadrant, other>
 

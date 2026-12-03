@@ -10,7 +10,7 @@ template: |
 
   EXECUTION CONTEXT:
   - analyze_map(m) will receive a one-dimensional numpy array.
-  - Pixels outside the mask are already set to np.nan.
+  - The Planck temperature mask has already been applied to the input map (m), and pixels outside the mask have been set to np.nan.
   - The Planck map has already been downgraded to the simulation nside and converted to microK.
   - Your code must be lightweight enough to run on around 1000 simulated maps.
 

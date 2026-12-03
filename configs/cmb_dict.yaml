@@ -1,5 +1,5 @@
 families: ["parity", "alignment", "correlation", "hemispherical", "variance", "direction", "power", "other"]
-stat_forms: ["ratio", "difference", "contrast", "coefficient", "index", "angle", "other"]
+stat_forms: ["ratio", "difference", "contrast", "coefficient", "index", "angle", "skewness", "kurtosis", "other"]
 comps: ["dipole", "quadrupole", "octupole", "ecliptic", "galactic", "hemisphere", "quadrant", "other"]
 stopwords: [
         "the", "a", "an", "of", "and", "or", "to", "for", "with", "using", "masked",

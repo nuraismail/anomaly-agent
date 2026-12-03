@@ -37,6 +37,7 @@ import time
 import itertools
 import arxiv
 import argparse
+import matplotlib.pyplot as plt
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, MessagesState, StateGraph, add_messages
 from langgraph.types import RetryPolicy, Command
@@ -594,15 +595,32 @@ class AnomalyAgent:
 
         np.save(output_dir / "simulation_statistics.npy", sim_results)
         np.save(output_dir / "planck_statistic.npy", np.asarray([planck_stat]))
-        plot_path = plot_results(
-            planck_stat,
-            sim_results,
-            output_dir,
-            summary=extra_summary if isinstance(extra_summary, dict) else None,
-            plot_config=self.plot_config,
-            test_config=self.test_config,
-        )
 
+        try:
+            plt.rcParams["text.usetex"] = True
+            plot_path = plot_results(
+                planck_stat,
+                sim_results,
+                output_dir,
+                summary=extra_summary if isinstance(extra_summary, dict) else None,
+                plot_config=self.plot_config,
+                test_config=self.test_config,
+            )
+        except RuntimeError as e:
+            if "latex was not able to process the following string" in str(e):
+                print("\nWARNING: LaTeX rendering failed; falling back to non-LaTeX rendering.\n")
+                plt.rcParams["text.usetex"] = False
+                plot_path = plot_results(
+                    planck_stat,
+                    sim_results,
+                    output_dir,
+                    summary=extra_summary if isinstance(extra_summary, dict) else None,
+                    plot_config=self.plot_config,
+                    test_config=self.test_config,
+                )
+            else:
+                raise
+            
         test_signature = state["test_signature"]
         test_signature["tokens"] = extract_test_signature(state["current_test_name"], state["current_test_description"])["tokens"]
 
@@ -746,7 +764,13 @@ class AnomalyAgent:
                 print(f"ERROR\n\nTime to process {self.observed_map_label} exceeded {probe_max_time * 60} seconds. The time to process the batch of simulated maps may exceed {self.test_config['max_test_minutes']} minutes as a result.")
                 raise
             else:
-                raise
+                self.python_env["last_error"] = traceback.format_exc()
+                self.python_env["analyze_map"] = None
+                self.python_env["summarize_results"] = None
+                self.python_env["test_description"] = None
+                output_msg = f"ERROR\n\n{self.python_env['last_error']}"
+                return Command(update={"messages": [ToolMessage(output_msg, tool_call_id=id)], "node_retry": True, "python_env": self.python_env.copy()})
+
         except StopIteration:
             self.python_env["last_error"] = "Unable to preflight analysis because fewer than 3 simulation maps were available."
             self.python_env["analyze_map"] = None

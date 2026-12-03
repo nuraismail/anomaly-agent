@@ -43,7 +43,7 @@ template: |
   SEARCH GUIDANCE:
   {search_instruction}
 search_instruction_1: |
-  You may call web_search or arxiv_search to compare the test results to existing literature (ideally with p-values/sigma), where available. Make only ONE tool call at a time. Make sure to cite valid references in your answer. If a web search was performed, provide links to pages where you have sourced relevant information.
+  You may call web_search or arxiv_search to compare the test results to existing literature (ideally with p-values/sigma), where available. Make only ONE tool call (not multiple/parallel). Make sure to cite valid references in your answer. If a web search was performed, provide links to pages where you have sourced relevant information.
 
   SEARCH RESULTS:
 

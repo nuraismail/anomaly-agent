@@ -15,7 +15,7 @@ template: |
   - Prefer cheap single-number statistics that can be computed quickly on a large number of maps.
   - Rotate across anomaly families. If a family is blocked or discouraged, follow that guidance.
   - Do not restate previous summaries verbatim.
-  - The downstream executor will already harmonise resolution, convert Planck units to microK, and apply the Planck mask.
+  - The downstream executor will already harmonise resolution, convert Planck units to microK, and apply the Planck mask to the maps.
   - Use the following information as guidance:
 
   PREVIOUS TEST NAMES:

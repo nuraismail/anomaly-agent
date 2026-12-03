@@ -57,6 +57,8 @@ def plot_histogram(ax, planck_stat: float, sim_results: np.ndarray, summary: dic
     allowed_string_bins = {"auto", "fd", "doane", "scott", "stone", "rice", "sturges", "sqrt"}
     if isinstance(bins, str):
         bins = bins if bins in allowed_string_bins else default_bins
+    elif not isinstance(bins, int) or bins <= 0:
+        bins = default_bins
     else:
         bins = int(bins)
     ax.hist(
